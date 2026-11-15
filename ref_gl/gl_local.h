@@ -401,6 +401,8 @@ void	R_BeginFrame( float camera_separation );
 */
 #define STEREO_CONVERGENCE	96.0f
 #define STEREO_GUN_DEPTH	56.0f
+#define STEREO_DEFAULT_HALFEYE	2.4f	// eye offset at r_stereo_depth 3, slider max (client STEREO_MAX_HALFEYE * 3/5)
+void	R_Stereo2DShift (void);
 extern float	r_stereo_ndc_shift;	// sideways NDC shift applied by MYgluPerspective
 void	R_SwapBuffers( int );
 void	R_SetPalette ( const unsigned char *palette);

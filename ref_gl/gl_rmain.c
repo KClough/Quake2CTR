@@ -972,6 +972,29 @@ void R_RenderView (refdef_t *fd)
 }
 
 
+cvar_t	*r_stereo_hud;
+
+/*
+=============
+R_Stereo2DShift
+
+Stereo: the 2D layer (HUD, crosshair, menus, console) is drawn once per eye; shift it
+apart so it floats r_stereo_hud pixels in front of the screen (at the default depth with
+the slider at max; scales with both), ahead of the weapon (about 6 px), instead of at screen
+depth where the gun appears to poke through it. Call with the 2D modelview loaded.
+=============
+*/
+void R_Stereo2DShift (void)
+{
+	float	sep = gl_state.camera_separation;
+
+	if (sep == 0 || !r_stereo_hud)
+		return;
+
+	// right eye (sep > 0) moves left: crossed disparity, in front of the screen
+	qglTranslatef ((sep > 0 ? -0.5f : 0.5f) * r_stereo_hud->value * fabs (sep) / STEREO_DEFAULT_HALFEYE, 0, 0);
+}
+
 void	R_SetGL2D (void)
 {
 	// set 2D virtual screen size
@@ -981,6 +1004,7 @@ void	R_SetGL2D (void)
 	qglOrtho  (0, vid.width, vid.height, 0, -99999, 99999);
 	qglMatrixMode(GL_MODELVIEW);
     qglLoadIdentity ();
+	R_Stereo2DShift ();
 	qglDisable (GL_DEPTH_TEST);
 	qglDisable (GL_CULL_FACE);
 	qglDisable (GL_BLEND);
@@ -1085,6 +1109,8 @@ void R_RenderFrame (refdef_t *fd)
 void R_Register ( void )
 {
 	r_lefthand = ri.Cvar_Get( "hand", "0", CVAR_USERINFO | CVAR_ARCHIVE );
+	r_stereo_hud = ri.Cvar_Get( "r_stereo_hud", "10", CVAR_ARCHIVE );
+	ri.Cvar_SetDescription( "r_stereo_hud", "3DS stereo: how many pixels the HUD and menus float in front of the screen (at the default depth)." );
 	r_norefresh = ri.Cvar_Get ("r_norefresh", "0", 0);
 	r_fullbright = ri.Cvar_Get ("r_fullbright", "0", 0);
 	r_drawentities = ri.Cvar_Get ("r_drawentities", "1", 0);
@@ -1852,6 +1878,7 @@ void R_BeginFrame( float camera_separation )
 	qglOrtho  (0, vid.width, vid.height, 0, -99999, 99999);
 	qglMatrixMode(GL_MODELVIEW);
     qglLoadIdentity ();
+	R_Stereo2DShift ();
 	qglDisable (GL_DEPTH_TEST);
 	qglDisable (GL_CULL_FACE);
 	qglDisable (GL_BLEND);
