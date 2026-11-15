@@ -139,6 +139,8 @@ void Draw_StretchPic (int x, int y, int w, int h, char *pic)
 {
 	image_t *gl;
 
+	R_Stereo2DWiden (&x, &w);
+
 	gl = Draw_FindPic (pic);
 	if (!gl)
 	{
@@ -266,6 +268,8 @@ void Draw_Fill (int x, int y, int w, int h, int c)
 	if ( (unsigned)c > 255)
 		ri.Sys_Error (ERR_FATAL, "Draw_Fill: bad color");
 
+	R_Stereo2DWiden (&x, &w);
+
 	qglDisable (GL_TEXTURE_2D);
 
 	color.c = d_8to24table[c];
@@ -300,10 +304,15 @@ void Draw_FadeScreen (void)
 	qglColor4f (0, 0, 0, 0.8);
 	qglBegin (GL_QUADS);
 
-	qglVertex2f (0,0);
-	qglVertex2f (vid.width, 0);
-	qglVertex2f (vid.width, vid.height);
-	qglVertex2f (0, vid.height);
+	{	// stereo: past both edges, see R_Stereo2DWiden
+		int	x = 0, w = vid.width;
+
+		R_Stereo2DWiden (&x, &w);
+		qglVertex2f (x, 0);
+		qglVertex2f (x + w, 0);
+		qglVertex2f (x + w, vid.height);
+		qglVertex2f (x, vid.height);
+	}
 
 	qglEnd ();
 	qglColor4f (1,1,1,1);
@@ -333,6 +342,7 @@ void Draw_StretchRaw (int x, int y, int w, int h, int cols, int rows, byte *data
 	float		vscale, t;
 	qboolean	noresize = gl_config.arbTextureNonPowerOfTwo;
 
+	R_Stereo2DWiden (&x, &w);
 	GL_Bind (0);
 
 	if (noresize) // skip if nonstandard textures sizes are supported
@@ -445,6 +455,7 @@ void Draw_StretchRaw (int x, int y, int w, int h, int cols, int rows, byte *data
 	int			row;
 	float		t;
 
+	R_Stereo2DWiden (&x, &w);
 	// Nicolas' fix for stray pixels at bottom and top
 	memset(image32, 0, sizeof(image32));
 

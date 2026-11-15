@@ -984,15 +984,42 @@ the slider at max; scales with both), ahead of the weapon (about 6 px), instead 
 depth where the gun appears to poke through it. Call with the 2D modelview loaded.
 =============
 */
-void R_Stereo2DShift (void)
+static float R_Stereo2DOffset (void)
 {
 	float	sep = gl_state.camera_separation;
 
 	if (sep == 0 || !r_stereo_hud)
-		return;
+		return 0;
 
 	// right eye (sep > 0) moves left: crossed disparity, in front of the screen
-	qglTranslatef ((sep > 0 ? -0.5f : 0.5f) * r_stereo_hud->value * fabs (sep) / STEREO_DEFAULT_HALFEYE, 0, 0);
+	return (sep > 0 ? -0.5f : 0.5f) * r_stereo_hud->value * fabs (sep) / STEREO_DEFAULT_HALFEYE;
+}
+
+void R_Stereo2DShift (void)
+{
+	float	offset = R_Stereo2DOffset ();
+
+	if (offset != 0)
+		qglTranslatef (offset, 0, 0);
+}
+
+/*
+=============
+R_Stereo2DWiden
+
+Full-width 2D draws (menu fade, console background, cinematics, fills) would stop short
+of one screen edge once shifted for this eye; widen them past both edges instead.
+=============
+*/
+void R_Stereo2DWiden (int *x, int *w)
+{
+	int	margin = (int)ceil (fabs (R_Stereo2DOffset ())) + 1;
+
+	if (margin > 1 && *x <= 0 && *x + *w >= vid.width)
+	{
+		*x -= margin;
+		*w += 2 * margin;
+	}
 }
 
 void	R_SetGL2D (void)
