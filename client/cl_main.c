@@ -43,6 +43,7 @@ cvar_t	*adr8;
 
 cvar_t	*cl_stereo_separation;
 cvar_t	*cl_stereo;
+cvar_t	*r_stereo_depth;
 
 cvar_t	*rcon_client_password;
 cvar_t	*rcon_address;
@@ -1654,6 +1655,8 @@ void CL_InitLocal (void)
 	cl_stereo_separation = Cvar_Get( "cl_stereo_separation", "0.4", CVAR_ARCHIVE );
 	Cvar_SetDescription("cl_stereo_separation" ,"Stereo separation when used with cl_stereo 1.");
 	cl_stereo = Cvar_Get( "cl_stereo", "0", 0 );
+	r_stereo_depth = Cvar_Get( "r_stereo_depth", "3", CVAR_ARCHIVE );
+	Cvar_SetDescription("r_stereo_depth", "3DS stereoscopic 3D strength, 0 (off) to 5, scaled by the 3D slider.");
 	Cvar_SetDescription("cl_stereo", "Stereo mode for 3D Glasses.");
 
 	cl_add_blend = Cvar_Get ("cl_blend", "1", 0);

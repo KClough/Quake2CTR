@@ -44,6 +44,10 @@ CFLAGS	:=	-g -Wall -O2 -mword-relocations -ffast-math \
 			-fomit-frame-pointer -ffunction-sections \
 			-fno-short-enums $(ARCH)
 
+CFLAGS	+=	$(EXTRA_CFLAGS)
+ifneq ($(STEREO_TEST_TOOLS),)
+CFLAGS	+=	-DSTEREO_TEST_TOOLS
+endif
 CFLAGS	+=	-std=gnu99 -fcommon -Wno-error=implicit-function-declaration -Wno-error=incompatible-pointer-types -Wno-error=int-conversion -Wno-error=return-mismatch -Wno-error=implicit-int
 CFLAGS	+=	$(INCLUDE) -DARM11 -D_3DS -D__3DS__ -DREF_HARD_LINKED -DGAME_HARD_LINKED -DOGG_SUPPORT -DVORBIS_USE_TREMOR
 
@@ -86,6 +90,7 @@ SYSTEM = 	ctr/cd_ctr.o \
 			ctr/vid_ctr.o \
 			ctr/heap_ctr.o \
 			ctr/glimp_ctr.o \
+			ctr/test_tools.o \
 			ctr/qgl_ctr.o \
 			ctr/glob.o
 
@@ -246,7 +251,7 @@ endif
 all: $(BUILD)
 
 $(BUILD):
-	mkdir -p build/client build/qcommon build/server build/ref_gl build/game build/ctr
+	mkdir -p $(BUILD)/client $(BUILD)/qcommon $(BUILD)/server $(BUILD)/ref_gl $(BUILD)/game $(BUILD)/ctr
 	@$(MAKE) --no-print-directory -C $(BUILD) -f $(CURDIR)/Makefile
 
 #---------------------------------------------------------------------------------
