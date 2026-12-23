@@ -12,7 +12,7 @@ Put these on the SD card, then start it from the Homebrew Launcher:
 
 What has been tested:
 
-- On a New 3DS: the same source, built with the shareware demo inside, looks good in 3D. This file itself (built by GitHub Actions without the demo) has only been run in the Azahar emulator.
+- On a New 3DS: an earlier build of the 3D (the version sent upstream as a pull request) looked good. The later fixes in this one (HUD and menus in front of the gun, circle pad dead zone, screen edges in 3D) and this GitHub-built file have only been run in the Azahar emulator.
 - In Azahar only: the full game with music.
 
 The 3D depth (`r_stereo_depth`, 0–5) and how far the HUD floats in front (`r_stereo_hud`) are console variables; there is no menu option for them yet. Controls are in the [README](https://github.com/KClough/Quake2CTR/blob/n3ds/Readme.md).
