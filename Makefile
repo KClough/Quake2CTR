@@ -62,7 +62,8 @@ LIBS	:=  -lpicaGL -lctru -lm -lvorbisidec -logg
 # list of directories containing libraries, this must be the top level containing
 # include and lib
 #---------------------------------------------------------------------------------
-PICAGL	?= $(TOPDIR)/../picaGL-upstream
+# picaGL is the git submodule in picaGL/ (git submodule update --init); it is built first.
+PICAGL	?= $(TOPDIR)/picaGL
 LIBDIRS	:= $(CTRULIB) $(PICAGL) $(DEVKITPRO)/portlibs/3ds
 
 
@@ -251,6 +252,7 @@ endif
 all: $(BUILD)
 
 $(BUILD):
+	@$(MAKE) --no-print-directory -C $(PICAGL)
 	mkdir -p $(BUILD)/client $(BUILD)/qcommon $(BUILD)/server $(BUILD)/ref_gl $(BUILD)/game $(BUILD)/ctr
 	@$(MAKE) --no-print-directory -C $(BUILD) -f $(CURDIR)/Makefile
 
@@ -273,7 +275,7 @@ $(OUTPUT).3dsx	:	$(OUTPUT).elf $(OUTPUT).smdh
 else
 $(OUTPUT).3dsx	:	$(OUTPUT).elf
 endif
-$(OUTPUT).elf	:	$(OFILES)
+$(OUTPUT).elf	:	$(OFILES) $(PICAGL)/lib/libpicaGL.a
 
 #---------------------------------------------------------------------------------
 # you need a rule like this for each extension you use as binary data
