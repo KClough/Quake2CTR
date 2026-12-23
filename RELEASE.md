@@ -1,0 +1,18 @@
+Quake II for the New Nintendo 3DS with stereoscopic 3D on the top screen (3D slider): a work in progress, based on [masterfeizz/Quake2CTR](https://github.com/masterfeizz/Quake2CTR). **No game data is included.**
+
+You need a New 3DS, New 3DS XL or New 2DS XL with custom firmware and the Homebrew Launcher. The original 3DS / 3DS XL / 2DS has not been tested. For sound you also need `/3ds/dspfirm.cdc` (dumped with DSP1).
+
+You need your own Quake II game data: the `baseq2` folder of the full game (for example from the Steam or GOG release).
+
+Put these on the SD card, then start it from the Homebrew Launcher:
+
+- `Quake2CTR.3dsx` in `/3ds/quake2/`
+- your `baseq2` folder as `/3ds/quake2/baseq2/` (`pak0.pak`, `pak1.pak`, `pak2.pak`, `players/`, `video/`)
+- optional music: OGG files named `track02.ogg` … `track11.ogg` in `/3ds/quake2/baseq2/music/` (the newer Quake II release has them in `rerelease/baseq2/music/`)
+
+What has been tested:
+
+- On a New 3DS: the same source, built with the shareware demo inside, looks good in 3D. This file itself (built by GitHub Actions without the demo) has only been run in the Azahar emulator.
+- In Azahar only: the full game with music.
+
+The 3D depth (`r_stereo_depth`, 0–5) and how far the HUD floats in front (`r_stereo_hud`) are console variables; there is no menu option for them yet. Controls are in the [README](https://github.com/KClough/Quake2CTR/blob/n3ds/Readme.md).

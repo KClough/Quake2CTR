@@ -1,4 +1,12 @@
-# Quake2CTR
+# Quake2CTR (stereo 3D for New 3DS)
+
+This fork adds stereoscopic 3D on the top screen (3D slider) for the New 3DS, New 3DS XL and New 2DS XL. It is a work in progress.
+
+**Download:** `Quake2CTR.3dsx` from the [Releases page](https://github.com/KClough/Quake2CTR/releases). It contains no game data. Put it in `sdmc:/3ds/quake2/`, put your own Quake II `baseq2` folder in `sdmc:/3ds/quake2/baseq2/`, and start it from the Homebrew Launcher. Sound needs `sdmc:/3ds/dspfirm.cdc`. Details are in [RELEASE.md](RELEASE.md).
+
+**Build:** `git submodule update --init` (picaGL with stereo support), then `make` with devkitARM (the CI uses the `devkitpro/devkitarm:20260610` container). picaGL is built first. Add `ROMFS=<folder>` to embed game data in the .3dsx for your own use; the releases never do.
+
+# Original Quake2CTR README
 Quake2CTR is a free, unofficial port of Quake for the Nintendo 3DS based on q2dos
 
 ## Default keybinds
