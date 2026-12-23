@@ -25,7 +25,7 @@ jobs:
       - name: Tool versions
         run: |
           "$DEVKITARM/bin/arm-none-eabi-gcc" --version | head -1
-          dkp-pacman -Q libctru libvorbisidec libogg 3dstools || true
+          dkp-pacman -Q libctru 3ds-libvorbisidec 3ds-libogg 3dstools || true
       - name: Build
         run: make -j"$(nproc)"
       - name: Checksum
