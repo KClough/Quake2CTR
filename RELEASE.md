@@ -4,11 +4,17 @@ You need a New 3DS, New 3DS XL or New 2DS XL with custom firmware and the Homebr
 
 You need your own Quake II game data: the `baseq2` folder of the full game (for example from the Steam or GOG release).
 
-Put these on the SD card, then start it from the Homebrew Launcher:
+There are two versions of the same game; pick one:
 
-- `Quake2CTR.3dsx` in `/3ds/quake2/`
+- `Quake2CTR.cia` puts Quake II on the HOME menu: install it with FBI
+- `Quake2CTR.3dsx` starts from the Homebrew Launcher: copy it to `/3ds/quake2/`
+
+Both need these on the SD card:
+
 - your `baseq2` folder as `/3ds/quake2/baseq2/` (`pak0.pak`, `pak1.pak`, `pak2.pak`, `players/`, `video/`)
 - optional music: OGG files named `track02.ogg` … `track11.ogg` in `/3ds/quake2/baseq2/music/` (the newer Quake II release has them in `rerelease/baseq2/music/`)
+
+New in v0.1.1: the CIA. The game itself has not changed.
 
 What has been tested:
 
